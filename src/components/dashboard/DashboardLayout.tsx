@@ -37,9 +37,8 @@ interface Props {
 export default function DashboardLayout({ children }: Props) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, balance, notifications, markNotificationsAsRead } = useBank();
+  const { user, balance } = useBank();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [showNotifications, setShowNotifications] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
 
   // Strict Authentication Guard
@@ -115,8 +114,6 @@ export default function DashboardLayout({ children }: Props) {
     { name: "Settings", href: "/dashboard/settings", icon: Settings },
   ];
 
-  const unreadCount = notifications.filter((n) => !n.read).length;
-
   // Strict Security Shield: Never render dashboard until auth is verified
   if (isAuthenticated === null || !isAuthenticated) {
     return (
@@ -167,67 +164,6 @@ export default function DashboardLayout({ children }: Props) {
             >
               <Plus className="w-4 h-4" />
             </Link>
-          </div>
-
-          {/* Notifications button */}
-          <div className="relative">
-            <button
-              onClick={() => {
-                setShowNotifications(!showNotifications);
-                if (!showNotifications) markNotificationsAsRead();
-              }}
-              className="relative p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EADFD5] text-[#5D4037] hover:text-[#2E1A11] hover:bg-[#F2ECE4] transition-colors"
-            >
-              <Bell className="w-5 h-5" />
-              {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#D4A373] text-white text-[10px] font-bold flex items-center justify-center animate-pulse">
-                  {unreadCount}
-                </span>
-              )}
-            </button>
-
-            {/* Notifications Dropdown */}
-            {showNotifications && (
-              <div className="absolute right-0 mt-3 w-80 rounded-2xl bg-white border border-[#EADFD5] shadow-2xl p-4 z-50 animate-slide-up">
-                <div className="flex items-center justify-between pb-3 border-b border-[#EADFD5] mb-3">
-                  <h4 className="text-sm font-bold text-[#2E1A11]">Notifications</h4>
-                  <span className="text-xs text-[#8D6E63] font-semibold">All updates</span>
-                </div>
-                <div className="space-y-2.5 max-h-64 overflow-y-auto">
-                  {notifications.length === 0 ? (
-                    <p className="text-xs text-[#8D6E63] text-center py-4">No recent notifications</p>
-                  ) : (
-                    notifications.map((n) => (
-                      <div
-                        key={n.id}
-                        className="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EADFD5] text-xs space-y-1 hover:border-[#8D6E63] transition-colors"
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <p className="font-semibold text-[#2E1A11]">{n.title}</p>
-                          {n.status && (
-                            <span
-                              className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider shrink-0 ${
-                                n.status === "failed"
-                                  ? "bg-red-100 text-red-700 border border-red-200"
-                                  : "bg-emerald-100 text-emerald-700 border border-emerald-200"
-                              }`}
-                            >
-                              {n.status}
-                            </span>
-                          )}
-                        </div>
-                        {n.details && (
-                          <p className="text-[11px] text-[#6D4C41] line-clamp-2 leading-relaxed">
-                            {n.details}
-                          </p>
-                        )}
-                        <p className="text-[10px] text-[#8D6E63]">{n.time}</p>
-                      </div>
-                    ))
-                  )}
-                </div>
-              </div>
-            )}
           </div>
 
           {/* User profile dropdown info */}
