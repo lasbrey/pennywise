@@ -232,28 +232,22 @@ export default function DashboardOverviewPage() {
             {/* Quick Aggregate Stats */}
             <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#EADFD5] shadow-xs">
               <h3 className="text-base font-bold text-[#2E1A11] mb-5">Account Activity Metrics</h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
-                <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EADFD5]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EADFD5] min-w-0">
                   <p className="text-[11px] text-[#8D6E63] font-semibold">Total Deposits</p>
-                  <p className="text-base font-black text-[#2E1A11] mt-1">
-                    ${totalDeposit} USD
+                  <p className="text-sm sm:text-base font-black text-[#2E1A11] mt-1 tabular-nums break-words">
+                    ${totalDeposit.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD
                   </p>
                 </div>
-                {/* <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EADFD5]">
-                  <p className="text-[11px] text-[#8D6E63] font-semibold">Total Transfers</p>
-                  <p className="text-base font-black text-[#2E1A11] mt-1">
-                    ${totalTransfer} USD
-                  </p>
-                </div> */}
-                <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EADFD5]">
+                <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EADFD5] min-w-0">
                   <p className="text-[11px] text-[#8D6E63] font-semibold">Referral Bonus</p>
-                  <p className="text-base font-black text-[#4E342E] mt-1">
-                    ${user.referralBonus} USD
+                  <p className="text-sm sm:text-base font-black text-[#4E342E] mt-1 tabular-nums break-words">
+                    ${Number(user.referralBonus || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EADFD5]">
+                <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EADFD5] min-w-0">
                   <p className="text-[11px] text-[#8D6E63] font-semibold">Total Referrals</p>
-                  <p className="text-base font-black text-[#5D4037] mt-1">
+                  <p className="text-sm sm:text-base font-black text-[#5D4037] mt-1 tabular-nums">
                     {user.referralCount} Users
                   </p>
                 </div>
@@ -348,9 +342,9 @@ export default function DashboardOverviewPage() {
                     <td className="py-3.5 pr-4 font-bold text-[#2E1A11]">{tx.title}</td>
                     <td className="py-3.5 pr-4 font-mono text-[#5D4037] font-semibold">{tx.trx}</td>
                     <td className="py-3.5 pr-4 uppercase text-[#8D6E63] font-bold">{tx.type}</td>
-                    <td className="py-3.5 pr-4 font-black text-[#2E1A11]">
+                    <td className="py-3.5 pr-4 font-black text-[#2E1A11] tabular-nums">
                       {tx.type === "deposit" || tx.type === "bonus" ? "+" : "-"}
-                      ${tx.amount.toFixed(2)} USD
+                      ${tx.amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD
                     </td>
                     <td className="py-3.5 pr-4 text-[#8D6E63]">
                       -${tx.charge.toFixed(2)} USD

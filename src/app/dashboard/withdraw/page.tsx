@@ -6,7 +6,7 @@ import { useBank } from "@/context/BankContext";
 import { ArrowUpRight, CheckCircle2, AlertCircle, DollarSign } from "lucide-react";
 
 export default function WithdrawPage() {
-  const { balance, withdraw } = useBank();
+  const { balance } = useBank();
   const [method, setMethod] = useState("Bank Wire (SWIFT / ACH)");
   const [amount, setAmount] = useState<number | "">("");
   const [accountDetails, setAccountDetails] = useState("");
@@ -19,27 +19,10 @@ export default function WithdrawPage() {
 
   const handleWithdraw = (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
     setSuccess(false);
-
-    if (withdrawAmount < 500) {
-      setError("Minimum withdrawable amount is $500.00 USD.");
-      return;
-    }
-
-    if (total > balance) {
-      setError(`Insufficient balance. Required: $${total.toFixed(2)}, Available: $${balance.toFixed(2)}`);
-      return;
-    }
-
-    const ok = withdraw(method, withdrawAmount, accountDetails);
-    if (ok) {
-      setSuccess(true);
-      setAmount("");
-      setAccountDetails("");
-    } else {
-      setError("Withdrawal could not be processed. Please check available funds.");
-    }
+    setError(
+      "Account Suspended: Your account is currently suspended and outgoing withdrawals cannot be processed. Please contact Support Concierge to resolve this restriction."
+    );
   };
 
   return (
